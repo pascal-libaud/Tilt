@@ -7,6 +7,10 @@ on:
       - main
   workflow_dispatch:
 
+# Le GITHUB_TOKEN n'a besoin que de lire le dépôt.
+permissions:
+  contents: read
+
 jobs:
   build_and_deploy_job:
     # Empêche un déclenchement manuel depuis une autre branche de déployer en production.
