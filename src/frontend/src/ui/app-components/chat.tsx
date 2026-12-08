@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ChannelRepository } from "../../application/channel-repository";
 import { Channel } from "../../domain/channel";
 import { User } from "../../domain/user";
+import { MESSAGE_MAX_LENGTH, validateMessageContent } from "../../domain/message";
 import Card from "../ui-components/card";
 
 type ChatProps = {
@@ -14,8 +15,8 @@ function Chat({ channelRepository, channel, user }: ChatProps) {
     const [currentMessage, setCurrentMessage] = useState<string>('')
 
     const send = () => {
-        if (currentMessage) {
-            channelRepository.addMessage(channel!, user, currentMessage)
+        if (channel != null && validateMessageContent(currentMessage) === undefined) {
+            channelRepository.addMessage(channel, user, currentMessage)
             setCurrentMessage('')
         }
     }
@@ -44,6 +45,7 @@ function Chat({ channelRepository, channel, user }: ChatProps) {
                             outline: 'none'
                         }}
                         placeholder="Taper un message"
+                        maxLength={MESSAGE_MAX_LENGTH}
                         value={currentMessage}
                         onKeyDown={(event) => event.key === 'Enter' ? send() : null}
                         onChange={(evt) => setCurrentMessage(evt.target.value)} />

@@ -2,7 +2,7 @@ import { useContext, useState } from "react";
 import CustomModal from "../ui-components/modal";
 import List from "../ui-components/list";
 import { ChannelRepositoryContext } from "../repositories-context";
-import { Channel } from "../../domain/channel";
+import { CHANNEL_NAME_MAX_LENGTH, Channel, validateChannelName } from "../../domain/channel";
 
 type ChannelsProps = {
     onChannelChange: (name: Channel) => void
@@ -44,7 +44,9 @@ function Channels({ onChannelChange }: ChannelsProps) {
             </List>
             <CustomModal isOpen={isModalOpen}
                 onRequestClose={() => setIsModalOpen(false)}
-                onSubmit={handleNameSubmit} />
+                onSubmit={handleNameSubmit}
+                validate={name => validateChannelName(name, channelRepository.getChannels().map(c => c.name))}
+                maxLength={CHANNEL_NAME_MAX_LENGTH} />
         </div>
     )
 }

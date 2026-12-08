@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { ChannelRepository } from "../application/channel-repository";
-import { Channel } from "../domain/channel";
+import { Channel, normalizeChannelName, validateChannelName } from "../domain/channel";
 import { User } from "../domain/user";
-import { Message, createMessage } from "../domain/message";
+import { Message, createMessage, normalizeMessageContent, validateMessageContent } from "../domain/message";
 import { UserRepository } from "../application/user-repository";
 
 const pascal = { name: 'Pascal', isOnline: true }
@@ -34,13 +34,21 @@ export function useChannelRepository(): ChannelRepository {
         },
         selected,
         addNew(name: string) {
-            setChannels([...channels, { name, users: [], messages: [] }])
+            const error = validateChannelName(name, channels.map(c => c.name))
+            if (error)
+                throw new Error(error)
+
+            setChannels([...channels, { name: normalizeChannelName(name), users: [], messages: [] }])
         },
         select(channel: Channel) {
             setSelected(channel)
         },
         addMessage(channel: Channel, author: User, content: string) {
-            channel.messages.push(createMessage(author, content))
+            const error = validateMessageContent(content)
+            if (error)
+                throw new Error(error)
+
+            channel.messages.push(createMessage(author, normalizeMessageContent(content)))
         }
     }
 }
