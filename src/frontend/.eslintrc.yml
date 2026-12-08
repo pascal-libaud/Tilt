@@ -12,6 +12,9 @@ parserOptions:
 plugins:
   - '@typescript-eslint'
   - react
+settings:
+  react:
+    version: detect
 rules: {
   "eqeqeq": "off",
   "react/react-in-jsx-scope": "off",

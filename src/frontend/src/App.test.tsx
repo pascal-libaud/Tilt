@@ -1,9 +1,8 @@
-import React from 'react';
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('affiche l\'en-tête et le canal par défaut', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByText('TILT')).toBeInTheDocument();
+  expect(screen.getByText('CANAUX')).toBeInTheDocument();
 });

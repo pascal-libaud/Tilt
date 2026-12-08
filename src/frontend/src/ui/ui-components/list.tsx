@@ -61,7 +61,7 @@ const List = <T,>({ children, items, getItemLabel, getKey, initialSelectedItem, 
                     getLabel={getItemLabel}
                     isSelected={item === selectedItem}
                     onClick={item => {
-                        onClick && onClick(item)
+                        onClick?.(item)
                         setSelectedItem(item)
                     }} />
             ))}
